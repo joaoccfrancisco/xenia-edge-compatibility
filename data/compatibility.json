@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "titleId": "584113ED",
+    "title": "A.R.E.S. - Extinction Agenda EX",
+    "slug": "584113ed",
+    "type": "xbla",
+    "status": "playable",
+    "perf": "great",
+    "backend": "d3d12",
+    "backends": [
+      "d3d12"
+    ],
+    "updatedAt": "2026-12-06T16:14:13Z",
+    "issueNumber": 1,
+    "issueUrl": "https://github.com/joaoccfrancisco/xenia-edge-compatibility/issues/1",
+    "canary": "",
+    "screenshots": [],
+    "reports": [
+      {
+        "date": "2026-12-06T16:14:13Z",
+        "author": "joaoccfrancisco",
+        "url": "https://github.com/joaoccfrancisco/xenia-edge-compatibility/issues/1",
+        "status": "playable",
+        "perf": "great",
+        "version": "https://github.com/has207/xenia-edge/releases/tag/20261206.2",
+        "channel": "release",
+        "windows": "Windows 11",
+        "cpu": "",
+        "gpu": "RTX 5060",
+        "backend": "d3d12",
+        "settings": "",
+        "notes": "Loads levels normal gameplay"
+      }
+    ]
+  }
+]
