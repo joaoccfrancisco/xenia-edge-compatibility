@@ -1,0 +1,22 @@
+name: Set up labels
+
+# Run once from the Actions tab (and again after editing labels.json).
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          jq -c '.[]' labels.json | while read -r l; do
+            gh label create "$(jq -r .name <<<"$l")" --color "$(jq -r .color <<<"$l")" \
+              --description "$(jq -r .description <<<"$l")" --force
+          done

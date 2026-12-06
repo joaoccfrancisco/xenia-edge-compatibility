@@ -1,0 +1,21 @@
+[
+  {"name": "compat-report", "color": "1d76db", "description": "Compatibility report"},
+  {"name": "invalid-report", "color": "e11d21", "description": "The form needs fixing"},
+  {"name": "merged", "color": "cccccc", "description": "Added to the game's existing issue"},
+  {"name": "status:playable", "color": "2da44e", "description": "Can be finished, minor issues at most"},
+  {"name": "status:ingame", "color": "9a6700", "description": "Reaches gameplay with significant issues"},
+  {"name": "status:intro", "color": "d4a72c", "description": "Crashes before or during gameplay"},
+  {"name": "status:loads", "color": "bc4c00", "description": "Menus but no gameplay"},
+  {"name": "status:nothing", "color": "cf222e", "description": "Doesn't boot"},
+  {"name": "perf:great", "color": "c2e0c6", "description": "At or near full speed"},
+  {"name": "perf:ok", "color": "fef2c0", "description": "Noticeable drops"},
+  {"name": "perf:poor", "color": "f9d0c4", "description": "Significant performance issues"},
+  {"name": "perf:na", "color": "eeeeee", "description": "Doesn't reach gameplay"},
+  {"name": "type:retail", "color": "c5def5", "description": "Retail disc / Games on Demand"},
+  {"name": "type:xbla", "color": "c5def5", "description": "Xbox Live Arcade"},
+  {"name": "type:xblig", "color": "c5def5", "description": "Xbox Live Indie Game (XNA)"},
+  {"name": "type:og-xbox", "color": "c5def5", "description": "Original Xbox via xefu"},
+  {"name": "type:demo", "color": "c5def5", "description": "Demo / other"},
+  {"name": "gpu:d3d12", "color": "d4c5f9", "description": "Tested with D3D12"},
+  {"name": "gpu:vulkan", "color": "d4c5f9", "description": "Tested with Vulkan"}
+]

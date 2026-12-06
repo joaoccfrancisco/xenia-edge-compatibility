@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xenia Edge compatibility for Windows</title>
+<meta name="description" content="Community compatibility reports for the Xenia Edge Xbox 360 emulator on Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Saira:wght@500;650;750&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M16 4a12 12 0 0 1 12 12' stroke='%233DB54A'/%3E%3Cpath d='M28 16a12 12 0 0 1-12 12' stroke='%233DB54A'/%3E%3Cpath d='M16 28A12 12 0 0 1 4 16' stroke='%233DB54A'/%3E%3Cpath d='M4 16A12 12 0 0 1 16 4' stroke='%23C9D0D6'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#list">Skip to the game list</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./">Xenia Edge compatibility</a>
+    <nav class="top-links">
+      <a id="link-repo" href="#">Reports on GitHub</a>
+      <a class="btn" id="link-report" href="#">Report a game</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>What runs on Xenia Edge for Windows</h1>
+      <p class="lede">Community reports for <a href="https://github.com/has207/xenia-edge">Xenia Edge</a>, one entry per game. Each ring shows how far a game gets on the latest report.</p>
+      <label class="search" for="q">
+        <span class="visually-hidden">Search by name or Title ID</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="q" type="search" placeholder="Search by name or Title ID" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <figure class="hero-ring" aria-labelledby="ring-caption">
+      <svg id="big-ring" viewBox="0 0 220 220" role="img" aria-label="Games by status"></svg>
+      <figcaption id="ring-caption">
+        <span id="total-count">0</span> games reported
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="legend wrap" aria-label="What the rings mean">
+    <ul id="legend"></ul>
+  </section>
+
+  <section class="filters wrap" aria-label="Filters">
+    <div class="filter-group" role="group" aria-labelledby="f-type">
+      <span id="f-type" class="filter-name">Type</span>
+      <div id="type-filters" class="chips"></div>
+    </div>
+    <div class="filter-group" role="group" aria-labelledby="f-gpu">
+      <span id="f-gpu" class="filter-name">Backend</span>
+      <div id="gpu-filters" class="chips"></div>
+    </div>
+    <label class="sort">
+      <span class="filter-name">Sort</span>
+      <select id="sort">
+        <option value="title">Name</option>
+        <option value="status">Status</option>
+        <option value="updated">Last report</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="list" class="wrap list" aria-live="polite" tabindex="-1">
+    <p class="result-count" id="result-count"></p>
+    <ol id="games" class="games"></ol>
+    <div id="empty" class="empty" hidden></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Not affiliated with the Xenia or Xenia Edge projects. Reports come from the community and describe one setup each.
+  For config fixes, also check the <a href="https://github.com/xenia-canary/game-compatibility/issues">Canary list</a>.</p>
+  <p>Data: <a id="link-data" href="data/compatibility.json">compatibility.json</a></p>
+</footer>
+
+<template id="row-tpl">
+  <li class="game">
+    <button class="game-head" type="button" aria-expanded="false">
+      <span class="ring-slot"></span>
+      <span class="game-title"></span>
+      <span class="game-id"></span>
+      <span class="game-meta"></span>
+      <span class="game-date"></span>
+    </button>
+    <div class="game-body" hidden></div>
+  </li>
+</template>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

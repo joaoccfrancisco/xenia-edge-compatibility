@@ -1,0 +1,146 @@
+name: Compatibility report
+description: Report how a game runs on Xenia Edge for Windows.
+title: "[Report] "
+labels: ["compat-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is for **Xenia Edge on Windows** only. Canary results belong in
+        https://github.com/xenia-canary/game-compatibility.
+
+        **Title ID:** Edge shows it in the game's details pane, and `xenia.log` has it
+        (search for `XEX_HEADER_EXECUTION_INFO`). It is 8 hexadecimal characters, e.g. `4D5307E6`.
+
+        If the game already has an issue, still use this form: your report is added to
+        that issue automatically and this one is closed.
+  - type: checkboxes
+    id: validation
+    attributes:
+      label: Checklist
+      options:
+        - label: I tested on Windows with a Xenia Edge build (not Canary, master or another fork).
+          required: true
+        - label: This is not a tech support request.
+          required: true
+  - type: input
+    id: game-name
+    attributes:
+      label: Game name
+      placeholder: Halo 3
+    validations:
+      required: true
+  - type: input
+    id: title-id
+    attributes:
+      label: Title ID
+      placeholder: 4D5307E6
+    validations:
+      required: true
+  - type: dropdown
+    id: title-type
+    attributes:
+      label: Title type
+      options:
+        - Retail disc / Games on Demand
+        - Xbox Live Arcade (XBLA)
+        - Xbox Live Indie Game (XBLIG / XNA)
+        - Original Xbox (via xefu)
+        - Demo / other
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Playable — can be finished, minor issues at most
+        - In-Game — reaches gameplay but has significant issues
+        - Intro — gets past loading, crashes before or during gameplay
+        - Loads — boots and shows menus but can't reach gameplay
+        - Doesn't boot — doesn't start or crashes immediately
+    validations:
+      required: true
+  - type: dropdown
+    id: perf
+    attributes:
+      label: Performance
+      options:
+        - Great — at or near full speed
+        - OK — playable with noticeable drops
+        - Poor — significant performance issues
+        - N/A — doesn't reach gameplay
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Xenia Edge version
+      description: Press F2 in Edge, or copy the commit from Help → About.
+      placeholder: https://github.com/has207/xenia-edge/commit/…
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Build channel
+      options:
+        - Release (GitHub Releases)
+        - CI / nightly build
+        - Self-built / fork / PR build
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      placeholder: Ryzen 7 5800X3D
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      placeholder: RTX 3070 (driver 576.52)
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: GPU backend
+      options:
+        - D3D12
+        - Vulkan
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Non-default settings
+      description: Config changes or game patches needed, if any.
+      placeholder: "gpu_allow_invalid_fetch_constants = true"
+      render: toml
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: What works, what doesn't, and any workarounds.
+      placeholder: Campaign playable through mission 3. Shadows flicker in cutscenes.
+    validations:
+      required: true
+  - type: input
+    id: canary
+    attributes:
+      label: Canary issue
+      description: Optional link to the same game on the Canary list.
+      placeholder: https://github.com/xenia-canary/game-compatibility/issues/…
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag screenshots here.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Xenia Edge bugs and feature requests
+    url: https://github.com/has207/xenia-edge/issues
+    about: Problems with the emulator itself, not with one game.
+  - name: Xenia Canary compatibility list
+    url: https://github.com/xenia-canary/game-compatibility/issues
+    about: Per-game config fixes are often documented there.

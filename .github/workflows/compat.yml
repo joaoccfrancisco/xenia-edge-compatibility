@@ -1,0 +1,110 @@
+name: Compatibility data
+
+# One workflow, so a new report is checked, the data rebuilt and the site
+# redeployed in order. (Changes made with GITHUB_TOKEN don't start new runs.)
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, labeled, unlabeled]
+  issue_comment:
+    types: [created, edited, deleted]
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/**", ".github/workflows/compat.yml"]
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: compat-data
+  cancel-in-progress: false
+
+jobs:
+  process:
+    if: github.event_name == 'issues' && (github.event.action == 'opened' || github.event.action == 'edited')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check and file the report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/process-report.mjs
+
+  rebuild:
+    needs: process
+    # Runs after process, or on its own for every other event. Comments on
+    # issues that aren't reports don't change anything.
+    if: >-
+      always() && needs.process.result != 'failure' &&
+      (github.event_name != 'issue_comment' ||
+       contains(github.event.issue.labels.*.name, 'compat-report'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild data from the issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/rebuild.mjs
+      - name: Commit data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "data: rebuild compatibility data [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Same file name and tag as xenia-canary/game-compatibility, so Xenia
+      # Edge's build can download it the same way.
+      - name: Publish compatibility_data.json release asset
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=game-compatibility
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "Xenia Edge (Windows) compatibility data" \
+              --notes "Built from the open reports. Updated automatically."
+          fi
+          gh release upload "$tag" data/compatibility_data.json --clobber
+      - name: Build site
+        run: |
+          rm -rf _site && cp -r site _site
+          mkdir -p _site/data && cp data/compatibility.json _site/data/
+          printf '{"repo":"%s"}\n' "$GITHUB_REPOSITORY" > _site/data/config.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: rebuild
+    if: always() && needs.rebuild.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
